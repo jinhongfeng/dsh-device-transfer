@@ -62,29 +62,36 @@ dsh plugin --profile <profile> add dsh-device-transfer
 - 暂停/继续、断线重连、SHA-256 校验正常。
 - 卸载后不残留数据（`~/.dsh-lan-bridge` 不会被自动删除，这是设计选择）。
 
-## 4. 向目录提 PR
+## 4. 向目录提 PR（只加一个 YAML 文件）
 
-市场读取 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；dsh-market 和官方 Discover 的 index 都来自它。**不是**向 dsh-market 仓库提插件条目。
+市场读取 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；dsh-market 和官方 Discover 的 index 都来自它。**不是**向 dsh-market 仓库提插件条目，也**不要编辑 README**（README 由 `data/plugins/*.yml` 自动生成）。
 
-在 [contributing.md](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md) 允许的分类里加一行。设备互传适合 **Remote & Mobile**（跨设备）或 **Tools & Capabilities**，以维护者归类为准。模板：
+按 [contributing.md](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)，新增一个文件：
 
-```markdown
-- [jinhongfeng/dsh-device-transfer](https://github.com/jinhongfeng/dsh-device-transfer) - Direct file and text transfer between two DSH instances on the same LAN or VPN: a three-column device/chat/queue UI, per-device records, batch receive, pause/resume, reconnect recovery, and SHA-256 verification. Opens a token-authenticated plaintext HTTP listener; use it only on trusted networks.
+`data/plugins/jinhongfeng__dsh-device-transfer.yml`
+
+```yaml
+url: https://github.com/jinhongfeng/dsh-device-transfer
+name: jinhongfeng/dsh-device-transfer
+category: remote
+description:
+  en: 'Direct file and text transfer between two DSH instances over a LAN or VPN: per-device records, batch receive, pause/resume, reconnect recovery, and SHA-256 verification. Opens a token-authenticated plaintext HTTP listener; use it only on trusted networks.'
+  zh: '两台 DSH 之间通过局域网或 VPN 直连互传文件与消息：按设备记录、批量接收、暂停续传、断线恢复、SHA-256 校验；明文 HTTP + 密钥鉴权，仅限可信网络。'
 ```
 
-PR 描述里说明：
+- `category: remote` 对应目录里的 Remote & Mobile；如果维护者认为 `tools` 更合适，他们会直接改，不会因此打回。
+- 文件名必须与 `url` 推导的 slug 一致；不要改 README，不要给别人的条目做无关修改。
+- 一个 PR 最多 3 条；这次是 1 条。
 
-- npm 包名 `dsh-device-transfer`（与仓库同名，避免与已存在的 `dsh-lan-bridge` 混淆）。
-- 安装命令：`dsh plugin add dsh-device-transfer`。
-- 安全边界：监听 `0.0.0.0:47822`、密钥鉴权、明文 HTTP、无中继、无遥测；本机页面接口只接受回环同源请求。
-- 系统文件选择器在 Windows 上通过 PowerShell 调用；macOS/Linux 未实测。
-- 测试与截图：真实运行的截图（刷新页面后截）。
+### 提交前必须满足
 
-目录维护者会实际安装并核对描述。合并后：
+- **仓库创建满 1 天。** 本仓库创建于 `2026-12-05T03:48:50Z`，因此最早在 **2026-12-06 11:48（Asia/Shanghai）** 之后提交才能通过 CI；提前提会被自动检查拦下。
+- 仓库已添加 `dsh-plugin` topic（GitHub 仓库页 → About 旁边的齿轮 → Topics）。
+- `package.json` 声明了 `dsh.bundle`（已满足），仓库有真实可用代码（已满足）。
+- npm 是可选的，但 `package.json.repository` 已指回本仓库，npm 映射会自动关联。提交前确认 `registry.npmjs.org/dsh-device-transfer` 的 `latest` 是 `0.2.0`，并且 `dist.tarball` 能下载——新包首发可能先出现 `0.0.0-stage` 占位或 tarball 短暂 404。若看到占位符，等 npm 处理完再提交。
+- PR 描述里写：一个条目、npm 包名、安装命令、安全边界（监听 `47822`、密钥鉴权、明文 HTTP、无中继、无遥测、本机接口仅回环同源）、Windows 系统文件选择器、测试情况。
 
-- dsh-market 下一次打开时从 `https://awesome-dsh-plugin.com/plugins.json` 读取到条目；
-- 官方 Discover 可添加 index 源：`https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json`；
-- GitHub Discussions 评论、截图和更新检查都依赖公开仓库。
+合并后：dsh-market 从 `https://awesome-dsh-plugin.com/plugins.json` 读取条目；官方 Discover 可添加 `https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json`。README 由 CI 重新生成，不需要手动改。
 
 ## 可选的官方 Discover
 

@@ -1,0 +1,64 @@
+{
+  "name": "dsh-device-transfer",
+  "version": "0.2.0",
+  "description": "设备互传：两台 DSH 之间直连互传文件与消息，含按设备记录、批量接收、暂停续传、断线恢复与 SHA-256 校验。Direct file and message transfer between two DSH instances over a reachable address.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs/DETAIL.md",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "device-transfer",
+    "file-transfer",
+    "file-sharing",
+    "lan",
+    "local-network",
+    "p2p"
+  ],
+  "license": "MIT",
+  "author": "jinhongfeng",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jinhongfeng/dsh-device-transfer.git"
+  },
+  "homepage": "https://github.com/jinhongfeng/dsh-device-transfer#readme",
+  "bugs": {
+    "url": "https://github.com/jinhongfeng/dsh-device-transfer/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

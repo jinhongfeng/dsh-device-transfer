@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Device transfer",
+    "description": "Direct file and message transfer between two DSH instances: addresses, interfaces and recent devices on the left, chat and file receipts in the middle, a transfer queue on the right, with batch receive, pause/resume, reconnect recovery, SHA-256 verification and per-device records.",
+    "detail": "docs/DETAIL.md"
+  }
+}

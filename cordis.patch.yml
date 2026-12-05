@@ -1,0 +1,10 @@
+# dsh-device-transfer bundle patch.
+#
+# One Host row starts the transfer listener and the local Web routes; one
+# Client module (declared by the package manifest) registers the sidebar entry
+# and the full-page panel.
+- insert:
+    - id: device-transfer
+      name: 'dsh-device-transfer'
+      config:
+        port: 47822
